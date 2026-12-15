@@ -271,3 +271,6 @@ legend{font-size:14px;color:var(--creme2);margin-bottom:6px}
 .pix-rec{font-size:13px;color:var(--creme2);margin:10px 0 4px}
 .pix-nota{font-size:13px;color:var(--creme2);margin:10px 0 4px}
 .pix .lnk{font-size:14px}
+.pixbtn{background:var(--creme);color:var(--noite)}
+.pixbtn:hover{background:#fff6e6}
+.pixbtn svg{display:none}
