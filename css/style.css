@@ -254,3 +254,20 @@ legend{font-size:14px;color:var(--creme2);margin-bottom:6px}
 .resumo .total{color:var(--creme);margin-top:4px}
 .resumo .t6x{margin:0;text-align:right}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Pix */
+.pix{width:min(420px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid rgba(240,226,202,.15);border-radius:22px;background:var(--noite2);color:var(--creme);padding:28px 24px 22px;text-align:center}
+.pix::backdrop{background:rgba(5,10,22,.7)}
+.pix .x{position:absolute;top:12px;right:12px}
+.pix h2{font-size:30px;margin:0}
+.pix-valor{margin:6px 0 14px;display:flex;flex-direction:column;gap:2px}
+.pix-valor b{font-size:28px;font-weight:400;color:var(--ouro2)}
+.pix-valor small{font-size:13px;color:var(--creme2)}
+.pix-qr{width:min(220px,52vw);margin:0 auto;background:#fff;border-radius:14px;padding:6px;line-height:0}
+.pix-qr svg{width:100%;height:auto;display:block}
+.pix-passo{font-size:14px;color:var(--creme2);margin:14px 0 10px}
+.pix textarea{width:100%;resize:none;font:12px/1.4 ui-monospace,monospace;color:var(--creme);background:var(--noite);border:1px solid rgba(240,226,202,.2);border-radius:12px;padding:10px;word-break:break-all}
+.pix .btn{width:100%;margin-top:10px}
+.pix-rec{font-size:13px;color:var(--creme2);margin:10px 0 4px}
+.pix-nota{font-size:13px;color:var(--creme2);margin:10px 0 4px}
+.pix .lnk{font-size:14px}
