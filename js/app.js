@@ -209,6 +209,7 @@
   /* ---------- Frete ---------- */
   const RETIRADA = "Retirada (combinar)", LOCAL = "Entrega em Sorocaba e região", CORREIOS = "Envio para outras cidades";
   let freteOpcoes = [], freteEscolhido = null, freteChave = "", freteFalhou = false, consulta = 0;
+  let pixEstado = null, pedidoId = ""; // Pix: "pago" | "depois" | null
   const soDigitos = (s) => String(s).replace(/\D/g, "");
   const cepAtual = () => soDigitos($("#f-cep").value);
   const chaveFrete = () => `${cepAtual()}|${pecas()}|${total().toFixed(2)}`;
@@ -363,9 +364,16 @@
       `Receber: ${entrega()}`,
       entrega() === CORREIOS && cepAtual().length === 8 ? `CEP: ${$("#f-cep").value}` : null,
       end && entrega() !== RETIRADA ? `Endereço: ${end}` : null,
-      `Pagamento: ${$("#f-pag").value}`,
+      `Pagamento: ${pagamentoLinha()}`,
+      pixEstado ? `Código do pedido: ${pedidoId}` : null,
       obs ? `Obs.: ${obs}` : null,
     ].filter((l) => l !== null).join("\n");
+  }
+
+  function pagamentoLinha() {
+    if (pixEstado === "pago") return `Pix — paguei ${brl(totalGeral())} pelo site (envio o comprovante aqui)${freteValor() === null ? ". O frete pago à parte" : ""}`;
+    if (pixEstado === "depois") return "Pix (vou pagar depois)";
+    return $("#f-pag").value;
   }
 
   function freteLinha() {
@@ -405,10 +413,70 @@
     $("#erro").textContent = msg;
     $("#erro").hidden = !msg;
     if (msg) { e.preventDefault(); return; }
+    if (ehPix() && LOJA.pix && LOJA.pix.chave && typeof qrcode === "function") { e.preventDefault(); abrirPix(); return; }
+    pixEstado = null;
     atualizarLink();
     // Conta como conversão no Google Ads/Analytics, se o código do Google estiver instalado
     if (typeof gtag === "function") gtag("event", "pedido_whatsapp", { value: total(), currency: "BRL" });
   });
+
+  /* ---------- Pix (QR Code e copia e cola) ---------- */
+  const ehPix = () => /pix/i.test($("#f-pag").value);
+  const pixTexto = (s, max) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ").trim().toUpperCase().slice(0, max);
+  const campo = (id, v) => id + String(v.length).padStart(2, "0") + v;
+  function crc16(s) {
+    let c = 0xffff;
+    for (let i = 0; i < s.length; i++) {
+      c ^= s.charCodeAt(i) << 8;
+      for (let j = 0; j < 8; j++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xffff : (c << 1) & 0xffff;
+    }
+    return c.toString(16).toUpperCase().padStart(4, "0");
+  }
+  // Código "Pix Copia e Cola" (BR Code estático, padrão do Banco Central)
+  function codigoPix(valor, txid) {
+    const { chave, nome, cidade } = LOJA.pix;
+    const p = campo("00", "01")
+      + campo("26", campo("00", "br.gov.bcb.pix") + campo("01", chave.trim()))
+      + campo("52", "0000") + campo("53", "986")
+      + (valor > 0 ? campo("54", valor.toFixed(2)) : "")
+      + campo("58", "BR") + campo("59", pixTexto(nome, 25)) + campo("60", pixTexto(cidade, 15))
+      + campo("62", campo("05", txid)) + "6304";
+    return p + crc16(p);
+  }
+
+  const dlgPix = $("#pix");
+  const zap = (txt) => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(txt)}`;
+  function abrirPix() {
+    pedidoId = "SM" + Date.now().toString(36).toUpperCase().slice(-6);
+    const valor = Math.round(totalGeral() * 100) / 100;
+    const codigo = codigoPix(valor, pedidoId);
+    $("#pix-valor").textContent = brl(valor);
+    $("#pix-sub").textContent = freteValor() === null ? "Só as peças. O frete a gente informa no WhatsApp." : freteValor() > 0 ? "Peças + frete" : "";
+    $("#pix-codigo").value = codigo;
+    $("#pix-nome").textContent = LOJA.pix.nome;
+    const qr = qrcode(0, "M");
+    qr.addData(codigo);
+    qr.make();
+    $("#pix-qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 3, scalable: true });
+    $("#pix-copiar").textContent = "Copiar código Pix";
+    pixEstado = "pago"; $("#pix-pago").href = zap(mensagem());
+    pixEstado = "depois"; $("#pix-depois").href = zap(mensagem());
+    pixEstado = null;
+    if (dlgPix.showModal) dlgPix.showModal(); else dlgPix.setAttribute("open", "");
+  }
+  const fecharPix = () => (dlgPix.close ? dlgPix.close() : dlgPix.removeAttribute("open"));
+  $("#fechar-pix").addEventListener("click", fecharPix);
+  $("#pix-copiar").addEventListener("click", async () => {
+    const t = $("#pix-codigo");
+    try { await navigator.clipboard.writeText(t.value); }
+    catch { t.select(); document.execCommand("copy"); }
+    $("#pix-copiar").textContent = "Código copiado ✓";
+  });
+  ["pix-pago", "pix-depois"].forEach((id) => $("#" + id).addEventListener("click", () => {
+    if (typeof gtag === "function") gtag("event", "pedido_whatsapp", { value: total(), currency: "BRL" });
+    setTimeout(fecharPix, 300);
+  }));
 
   /* ---------- Tabela de medidas ---------- */
   $("#tab-adulto").innerHTML = MEDIDAS.adulto.map((m) => `<li><b>${esc(m.tam)}</b><span>${esc(m.veste)}</span></li>`).join("");

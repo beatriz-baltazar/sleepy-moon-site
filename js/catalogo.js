@@ -21,6 +21,9 @@ const LOJA = {
   // Frete: entrega local com valor fixo; outras cidades pelos Correios (Melhor Envio)
   freteLocal: 15,
   freteUrl: "/.netlify/functions/frete",
+  // Pix: o site gera o QR Code e o "copia e cola" com o valor do pedido.
+  // Chave de celular sempre com +55 na frente. Nome até 25 letras, cidade até 15.
+  pix: { chave: "+5515991655053", nome: "Beatriz Baltazar Costa", cidade: "Sorocaba" },
   // Aviso que aparece em cima das peças. Deixe "" quando colocar as peças reais.
   aviso: "",
 };
