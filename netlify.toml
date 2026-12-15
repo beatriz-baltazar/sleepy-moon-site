@@ -1,0 +1,6 @@
+# Configuração do Netlify (usada quando o site é publicado pelo GitHub ou pelo Netlify CLI)
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
