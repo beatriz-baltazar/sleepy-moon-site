@@ -205,6 +205,7 @@
   const total = () => sacola.reduce((s, i) => s + unit(i) * i.qtd, 0);
   const total6x = () => sacola.reduce((s, i) => s + em6x(unit(i)) * i.qtd, 0);
   const noCredito = () => /crédito/i.test($("#f-pag").value);
+  const ehPix = () => /pix/i.test($("#f-pag").value);
 
   /* ---------- Frete ---------- */
   const RETIRADA = "Retirada (combinar)", LOCAL = "Entrega em Sorocaba e região", CORREIOS = "Envio para outras cidades";
@@ -367,12 +368,15 @@
       `Pagamento: ${pagamentoLinha()}`,
       pixEstado ? `Código do pedido: ${pedidoId}` : null,
       obs ? `Obs.: ${obs}` : null,
+      noCredito() ? "" : null,
+      noCredito() ? "Quero o link de pagamento parcelado em: " : null,
     ].filter((l) => l !== null).join("\n");
   }
 
   function pagamentoLinha() {
     if (pixEstado === "pago") return `Pix — paguei ${brl(totalGeral())} pelo site (envio o comprovante aqui)${freteValor() === null ? ". O frete pago à parte" : ""}`;
     if (pixEstado === "depois") return "Pix (vou pagar depois)";
+    if (noCredito()) return "Cartão de crédito (link de pagamento)";
     return $("#f-pag").value;
   }
 
@@ -394,6 +398,14 @@
     $("#r-frete").textContent = e === RETIRADA ? "grátis" : fv === null ? (cepAtual().length === 8 ? "a combinar" : "informe o CEP") : brl(fv);
     $("#total-geral").textContent = brl(totalGeral()) + (fv === null ? " + frete" : "");
     $("#total6x").hidden = !noCredito();
+    // Botão muda conforme o pagamento
+    const pix = ehPix() && LOJA.pix && LOJA.pix.chave;
+    $("#enviar").classList.toggle("zap", !pix);
+    $("#enviar").classList.toggle("pixbtn", !!pix);
+    $("#enviar-txt").textContent = pix ? "Gerar código Pix" : noCredito() ? "Solicitar link de pagamento" : "Enviar pedido pelo WhatsApp";
+    $("#enviar-nota").textContent = pix ? "Na próxima tela aparecem o QR Code e o código copia e cola."
+      : noCredito() ? "O WhatsApp abre com o pedido pronto. É só digitar em quantas vezes quer parcelar e enviar."
+      : "O WhatsApp abre com a mensagem pronta. É só tocar em enviar.";
     $("#total6x").textContent = `No cartão em ${LOJA.parcelas}x: ${brl(totalGeral6x())} (${LOJA.parcelas}x de ${brl(totalGeral6x() / LOJA.parcelas)})`;
   }
   form.addEventListener("input", atualizarLink);
@@ -421,7 +433,6 @@
   });
 
   /* ---------- Pix (QR Code e copia e cola) ---------- */
-  const ehPix = () => /pix/i.test($("#f-pag").value);
   const pixTexto = (s, max) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, " ")
     .replace(/\s+/g, " ").trim().toUpperCase().slice(0, max);
   const campo = (id, v) => id + String(v.length).padStart(2, "0") + v;
