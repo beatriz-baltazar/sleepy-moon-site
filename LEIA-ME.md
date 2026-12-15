@@ -39,6 +39,14 @@ Se a cotação falhar (sem internet, Melhor Envio fora do ar, chave vencida), o 
 
 Embalagem usada no cálculo (estimativa, por peça): **25 × 20 × 4 cm, 300 g**. Para ajustar, edite `EMBALAGEM` em `netlify/functions/frete.mjs`.
 
+## Pix
+
+Quando a cliente escolhe **Pix** e toca em enviar, o site mostra o **QR Code** e o código **Pix Copia e Cola** com o valor total (peças + frete). Depois ela toca em **"Já paguei, enviar pedido no WhatsApp"** e a mensagem chega com o valor pago e um **código do pedido** (ex.: `SMOUV3IL`). Esse código também aparece no comprovante do Pix em muitos bancos, o que ajuda a conferir.
+
+- O site **não confirma** o pagamento sozinho: confira no app do banco antes de separar o pedido.
+- Se o frete ficou "a calcular", o Pix sai só com o valor das peças.
+- A chave, o nome e a cidade ficam em `js/catalogo.js`, no campo `pix`. Chave de celular sempre com `+55` na frente.
+
 ## Como colocar no ar (grátis)
 
 A cotação do frete precisa de uma parte que roda no Netlify (Functions). **Ela não funciona quando o site é publicado arrastando a pasta no Netlify Drop**: nesse caso o site abre normalmente, mas o frete para outras cidades fica "a calcular pelo WhatsApp". Para o frete funcionar, publique pelo GitHub:

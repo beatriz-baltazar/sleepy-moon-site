@@ -224,9 +224,25 @@
   <p class="nota">Ficou na dúvida? Chama no direct ou pergunte no WhatsApp ao enviar o pedido.</p>
 </dialog>
 
+<!-- Pagamento por Pix -->
+<dialog class="pix" id="pix" aria-labelledby="pix-titulo">
+  <button type="button" class="x" id="fechar-pix" aria-label="Fechar">×</button>
+  <h2 id="pix-titulo">Pague com Pix</h2>
+  <p class="pix-valor"><b id="pix-valor"></b><small id="pix-sub"></small></p>
+  <div class="pix-qr" id="pix-qr" role="img" aria-label="QR Code do Pix"></div>
+  <p class="pix-passo">Abra o app do banco e escaneie o QR Code, ou copie o código abaixo e cole em <b>Pix Copia e Cola</b>.</p>
+  <textarea id="pix-codigo" readonly rows="4" aria-label="Código Pix copia e cola"></textarea>
+  <button type="button" class="btn sec" id="pix-copiar">Copiar código Pix</button>
+  <p class="pix-rec">Recebedor: <span id="pix-nome"></span></p>
+  <a class="btn zap" id="pix-pago" href="#" rel="noopener">Já paguei, enviar pedido no WhatsApp</a>
+  <p class="pix-nota">Mande o comprovante na conversa. Se alguma peça tiver acabado, devolvemos o valor pelo Pix.</p>
+  <a class="lnk" id="pix-depois" href="#" rel="noopener">Prefiro pagar depois, só enviar o pedido</a>
+</dialog>
+
 <div class="aviso-toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/catalogo.js"></script>
+<script src="js/qrcode.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
