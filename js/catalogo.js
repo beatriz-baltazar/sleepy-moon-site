@@ -48,7 +48,7 @@ const PRODUTOS = [
     preco: 69.9,
     descricao: "Alcinha com estampa de ursinhas, laços e borboletas. Plus size.",
     foto: "img/baby-doll-ursinhos.jpg",
-    tamanhos: { XG: 1 },
+    tamanhos: { XG: 0 },
     selo: "Plus size",
   },
   {
@@ -76,7 +76,7 @@ const PRODUTOS = [
     preco: 64.9,
     descricao: "Listras rosa e branco, botões e acabamento de ondinha.",
     foto: "img/baby-doll-listrado-rosa.jpg",
-    tamanhos: { M: 1 },
+    tamanhos: { M: 0 },
   },
   {
     id: "baby-doll-coracoes",
@@ -85,7 +85,7 @@ const PRODUTOS = [
     preco: 64.9,
     descricao: "Fundo off white com coraçõezinhos pink e botões na frente.",
     foto: "img/baby-doll-coracoes.jpg",
-    tamanhos: { M: 1 },
+    tamanhos: { M: 0 },
   },
   {
     id: "baby-doll-argyle-coracoes",
@@ -94,7 +94,7 @@ const PRODUTOS = [
     preco: 64.9,
     descricao: "Losangos rosa com coraçõezinhos, botões e ondinha.",
     foto: "img/baby-doll-argyle-coracoes.jpg",
-    tamanhos: { G: 1 },
+    tamanhos: { G: 0 },
   },
   {
     id: "baby-doll-gatinha-xadrez",
@@ -112,7 +112,7 @@ const PRODUTOS = [
     preco: 59.9,
     descricao: "Fundo branco com estrelas azuis, botões e acabamento de ondinha.",
     foto: "img/baby-doll-estrelas-azul.jpg",
-    tamanhos: { P: 1, M: 0 },
+    tamanhos: { P: 0, M: 0 },
   },
   {
     id: "baby-doll-love-chocolate",
@@ -123,15 +123,6 @@ const PRODUTOS = [
     foto: "img/baby-doll-love-chocolate.jpg",
     tamanhos: { P: 0, M: 1, G: 0 },
   },
-  {
-    id: "baby-doll-lacos",
-    nome: "Baby doll Laço & Coração",
-    categoria: "baby-doll",
-    preco: 59.9,
-    descricao: "Listras rosa e branco com laços e coraçõezinhos, botões na frente.",
-    foto: "img/baby-doll-lacos.jpg",
-    tamanhos: { P: 0, M: 0, G: 0 },
-  },
 
   // ---------- CROPPEDS ----------
   {
@@ -141,7 +132,7 @@ const PRODUTOS = [
     preco: 54.9,
     descricao: "Xadrez rosa com laços e coraçõezinhos, acabamento de ondinha.",
     foto: "img/cropped-xadrez-lacos.jpg",
-    tamanhos: { P: 1, M: 1, G: 1 },
+    tamanhos: { P: 0, M: 1, G: 1 },
   },
   {
     id: "cropped-gatinhas",
@@ -169,7 +160,7 @@ const PRODUTOS = [
     preco: 49.9,
     descricao: "Lua e estrelas sobre fundo azul escuro, acabamento de ondinha.",
     foto: "img/cropped-lua-estrelas.jpg",
-    tamanhos: { P: 1, M: 0 },
+    tamanhos: { P: 0, M: 0 },
   },
   {
     id: "cropped-gatinha-coracao-onca",
@@ -208,7 +199,7 @@ const PRODUTOS = [
     preco: 99.9,
     descricao: "Preto com debrum e botões brancos.",
     foto: "img/americano-preto.jpg",
-    tamanhos: { P: 1, M: 0 },
+    tamanhos: { P: 0, M: 0 },
   },
   {
     id: "americano-verde-oliva",
@@ -235,7 +226,7 @@ const PRODUTOS = [
     preco: 114.9,
     descricao: "Camisa com gola e botões, short com debrum. Plus size.",
     foto: "img/americano-listrado-rosa.jpg",
-    tamanhos: { XG: 1 },
+    tamanhos: { XG: 0 },
     selo: "Plus size",
   },
 
