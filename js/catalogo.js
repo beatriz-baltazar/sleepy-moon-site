@@ -151,7 +151,7 @@ const PRODUTOS = [
     preco: 49.9,
     descricao: "Corações desenhados sobre fundo preto, acabamento de ondinha.",
     foto: "img/cropped-coracoes-fundo-preto.jpg",
-    tamanhos: { P: 1, M: 1, G: 1 },
+    tamanhos: { P: 1, M: 0, G: 1 },
   },
   {
     id: "cropped-lua-estrelas",
