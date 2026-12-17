@@ -9,6 +9,7 @@
   const precoDe = (p, t) => (p.precos && p.precos[t]) || p.preco;
   const em6x = (v) => Math.round(v * (1 + (LOJA.acrescimo6x || 0)) * 100) / 100;
   const estoque = (p, t) => { const v = p.tamanhos[t]; return v === true ? Infinity : +v || 0; };
+  const temEstoque = (p) => Object.keys(p.tamanhos).some((t) => estoque(p, t));
 
   /* ---------- Desenho da peça quando ainda não há foto ---------- */
   const FORMAS = {
@@ -49,7 +50,7 @@
   const escolhido = {}; // tamanho escolhido em cada card
 
   function desenharFiltros() {
-    const ops = [{ id: "todos", nome: "Todos" }, ...CATEGORIAS.filter((c) => PRODUTOS.some((p) => p.categoria === c.id))];
+    const ops = [{ id: "todos", nome: "Todos" }, ...CATEGORIAS.filter((c) => PRODUTOS.some((p) => p.categoria === c.id && temEstoque(p)))];
     $("#filtros").innerHTML = ops.map((c) =>
       `<button type="button" role="tab" data-f="${esc(c.id)}" aria-selected="${c.id === filtro}">${esc(c.nome)}</button>`).join("");
   }
@@ -74,7 +75,8 @@
 
   /* ---------- Vitrine ---------- */
   function desenharGrade() {
-    const lista = PRODUTOS.filter((p) => filtro === "todos" || p.categoria === filtro);
+    // Peças sem nenhum tamanho em estoque ficam escondidas (voltam quando o estoque voltar)
+    const lista = PRODUTOS.filter((p) => temEstoque(p) && (filtro === "todos" || p.categoria === filtro));
     $("#grade").innerHTML = lista.map((p) => {
       const tams = Object.entries(p.tamanhos);
       const esgotado = tams.every(([t]) => !estoque(p, t));
