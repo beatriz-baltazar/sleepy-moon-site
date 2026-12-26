@@ -132,7 +132,7 @@ const PRODUTOS = [
     preco: 54.9,
     descricao: "Xadrez rosa com laços e coraçõezinhos, acabamento de ondinha.",
     foto: "img/cropped-xadrez-lacos.jpg",
-    tamanhos: { P: 0, M: 1, G: 1 },
+    tamanhos: { P: 0, M: 0, G: 1 },
   },
   {
     id: "cropped-gatinhas",
